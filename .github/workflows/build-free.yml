@@ -1,0 +1,26 @@
+name: Build Edge Free 3.1.4
+on:
+  push:
+    branches: [build-free-3.1.4]
+    paths: ['Free/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build and verify the universal Free DMG
+        working-directory: Free
+        run: bash Build-Free.command
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Edge-Free-3.1.4
+          if-no-files-found: error
+          path: |
+            Free/Edge-Free-3.1.4.dmg
+            Free/SHA256SUMS.txt
