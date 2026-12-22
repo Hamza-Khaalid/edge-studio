@@ -42,6 +42,16 @@ Only if you trust the source and are certain the app has not been tampered with,
 
 Other zones are reserved for Pro. If gestures stop after sleep, choose **Reconnect Trackpad** from the menu.
 
+## Accessibility is on but the corner does nothing
+
+1. Quit other copies of Edge and EdgeFree. Open **EdgeFree** from **Applications**. In Edge Studio, choose **Show app in Finder** to locate the running copy.
+2. Select the **top-left corner** and assign Calculator. Choose **Run action**. If Calculator does not open, reselect the app before changing permissions.
+3. If Run action works, check **Input Status**. Move one finger over the trackpad. If no touch appears, use **Reconnect Trackpad** from the menu bar.
+4. If the click listener is blocked even though the switch is on, quit EdgeFree. In **System Settings → Privacy & Security → Accessibility**, remove only the stale EdgeFree entry with **−**. Use **+** to select the same installed app you located in Finder. Only approve a build you trust.
+5. Reopen EdgeFree, choose **Recheck** and test with one finger. If it still fails, send support the trackpad and click status and whether Run action worked. Omit your file paths.
+
+[Apple’s Accessibility settings guide](https://support.apple.com/guide/mac-help/mh43185/mac)
+
 ## What is SHA256SUMS.txt?
 
 This optional text file contains a digital fingerprint of the DMG. Comparing your download’s SHA-256 checksum with [the published value](./SHA256SUMS.txt) checks whether the bytes match. If they differ, do not install the file. A match cannot prove the app is safe or remove a macOS warning.
