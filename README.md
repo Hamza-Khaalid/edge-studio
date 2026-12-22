@@ -1,22 +1,55 @@
 # Edge Studio Free for MacBook
 
-[Download the 3.1 beta](./Edge-Free-3.1.dmg?raw=true) · [Interactive demo and support](https://edge-studio-mac.sizedoleander16.chatgpt.site) · [SHA-256 checksum](SHA256SUMS.txt)
+[**Download Edge-Free-3.1.dmg**](https://github.com/Hamza-Khaalid/edge-studio/raw/refs/heads/main/Edge-Free-3.1.dmg) · [Try the browser demo](https://edge-studio-mac.sizedoleander16.chatgpt.site)
 
-This is the public download repository for the free edition. No source code or payment credentials are included.
+**Already installed but blocked?** [Check your Mac’s warning](#if-macos-blocks-edgefree).
 
-## Before downloading
+Download only the **.dmg** file. You can skip `SHA256SUMS.txt` and GitHub’s “Download ZIP”. No Terminal, account or payment required.
 
-Requires macOS 13 or later and a compatible built-in MacBook trackpad. Universal build for Apple Silicon and Intel. This experimental download is ad hoc signed and has not been notarized by Apple. macOS may block it. Leave your Mac’s security settings enabled. If blocked, use the browser demo instead.
+Requires macOS 13 or later and a compatible built-in MacBook trackpad. Supports Apple silicon and Intel. This experimental 3.1 beta has an ad hoc signature and no Apple notarization. macOS may block the first launch.
 
-## Start here
+## Install EdgeFree
 
-1. Quit any other copy of Edge. Open the disk image and drag EdgeFree to Applications.
-2. Eject the disk and open EdgeFree from Applications.
-3. Slide left or right along the top edge to change keyboard lighting, or up and down the right edge to change volume.
-4. In the three-bar menu, open Edge Studio and choose an app for the top-left corner. Grant Accessibility to the installed copy for corner clicks. Other zones are reserved for Pro.
+1. Quit any running copy of Edge or EdgeFree.
+2. Open **Finder → Downloads** and double-click **Edge-Free-3.1.dmg**.
+3. Drag **EdgeFree** to **Applications** in the Finder sidebar. Wait for the copy to finish.
+4. Eject the mounted disk in Finder. Open **Finder → Applications** and double-click **EdgeFree**.
+5. If it opens, look for the **three-bar icon** in the menu bar at the top of your screen.
 
-Use Reconnect Trackpad if gestures stop responding after sleep. To uninstall, disable Start at Login, quit EdgeFree, remove its Accessibility permission and move the app to Trash.
+## If macOS blocks EdgeFree
 
-## Feedback
+**Read the exact alert before continuing.**
 
-Email sahibzadahamzakhalid@gmail.com with your Mac model and macOS version. Omit private details. No payment or account required.
+- **“Will damage your computer”, malware detected, moved to Trash automatically, or “damaged”** — Stop. Do not open the app or restore it from Trash. Report the exact message to support.
+- **“Apple could not verify … is free of malware” or “developer cannot be verified”** — Apple could not verify this build. This warning alone does not tell you whether the app is safe. If you are unsure, close the alert and use the [browser demo](https://edge-studio-mac.sizedoleander16.chatgpt.site).
+
+Only if you trust the source and are certain the app has not been tampered with, Apple offers a one-app exception for the **verification warning**.
+
+1. Click **Done** or **Cancel** to close that warning.
+2. Open **Apple menu → System Settings → Privacy & Security**.
+3. Scroll down to **Security**. Find the message naming **EdgeFree** and click **Open Anyway**.
+4. Authenticate if prompted. Check the app name again and select **Open** if you still want to proceed.
+
+**No Open Anyway button?** Try opening EdgeFree from Applications once more, then check Privacy & Security immediately. If the option is still missing, leave your security settings enabled and contact support. A managed Mac may restrict this option.
+
+[Read Apple’s guide to Mac security alerts](https://support.apple.com/en-us/102445)
+
+## Try your first gesture
+
+- Slide left or right on the top edge of the trackpad to adjust keyboard lighting.
+- Slide up or down on the right edge to adjust volume.
+- For a corner shortcut, click the three-bar icon → **Edge Studio** and choose an app for the top-left corner. Corner clicks require **System Settings → Privacy & Security → Accessibility**. Enable only the installed EdgeFree copy if you trust it with this access.
+
+Other zones are reserved for Pro. If gestures stop after sleep, choose **Reconnect Trackpad** from the menu.
+
+## What is SHA256SUMS.txt?
+
+This optional text file contains a digital fingerprint of the DMG. Comparing your download’s SHA-256 checksum with [the published value](./SHA256SUMS.txt) checks whether the bytes match. If they differ, do not install the file. A match cannot prove the app is safe or remove a macOS warning.
+
+## Support and removal
+
+Email [sahibzadahamzakhalid@gmail.com](mailto:sahibzadahamzakhalid@gmail.com) with the exact alert, Mac model and macOS version. Leave out private details.
+
+To uninstall, disable **Start at Login**, quit EdgeFree, remove its Accessibility permission and move the app from Applications to Trash.
+
+This repository distributes the free Mac build. It does not include the app’s source code.
