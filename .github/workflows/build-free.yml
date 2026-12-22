@@ -1,26 +1,78 @@
-name: Build Edge Free 3.1.4
+name: Verify Edge Free package
 on:
   push:
     branches: [build-free-3.1.4]
-    paths: ['Free/**']
-  workflow_dispatch:
+    paths: ['.github/workflows/build-free.yml']
 permissions:
   contents: read
 jobs:
-  build:
+  package:
     runs-on: macos-15
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Build and verify the universal Free DMG
-        working-directory: Free
-        run: bash Build-Free.command
+      - name: Prepare temporary build directory
+        shell: bash
+        run: |
+          work="$RUNNER_TEMP/free"
+          mkdir -m 700 "$work"
+          "$(brew --prefix openssl@3)/bin/openssl" req -new -x509 -newkey rsa:3072 -nodes -days 1 -subj /CN=EdgeFreeBuilder -keyout "$work/key" -out "$work/builder.pem" 2>/dev/null
+      - uses: actions/upload-artifact@v4
+        with:
+          name: receiver
+          retention-days: 1
+          path: ${{ runner.temp }}/free/builder.pem
+      - name: Check source fingerprint and compile the Free app
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$PWD"
+          img="$out/Edge-Free-3.1.4.dmg"
+          work="$RUNNER_TEMP/free"
+          trap 'rm -rf "$work"' EXIT
+          for i in {1..55}; do
+            if curl -fsS "https://api.github.com/repos/$GITHUB_REPOSITORY/contents/free-$GITHUB_RUN_ID.cms?ref=build-free-3.1.4" -H "Accept: application/vnd.github.raw+json" -o "$work/input.b64" 2>/dev/null; then break; fi
+            sleep 9
+          done
+          base64 -D < "$work/input.b64" > "$work/input.cms"
+          ssl="$(brew --prefix openssl@3)/bin/openssl"
+          "$ssl" cms -decrypt -binary -inform DER -in "$work/input.cms" -recip "$work/builder.pem" -inkey "$work/key" -out "$work/source.tgz"
+          rm "$work/key"
+          cd "$work"
+          echo 'c5acfc165ccce89de41743a5015e3c771a1fd80ea7371d1b64b4829ea1be91b2  source.tgz' | shasum -a 256 -c -
+          tar xzf source.tgz
+          hdiutil attach -readonly -nobrowse -mountpoint "$work/prior" "$out/Edge-Free-3.1.dmg"
+          cp "$work/prior/EdgeFree.app/Contents/Resources/Edge.icns" .
+          hdiutil detach "$work/prior"
+          app="$work/volume/EdgeFree.app"
+          mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
+          xcrun clang -fno-caret-diagnostics -std=c11 Tests.c -o "$work/tests"
+          "$work/tests"
+          plutil -lint Info.plist
+          test "$(plutil -extract CFBundleIdentifier raw Info.plist)" = com.hamzakhalid.edgestudio.free
+          test "$(plutil -extract CFBundleShortVersionString raw Info.plist)" = 3.1.4
+          echo 'Compiling Edge Free 3.1.4 for Apple silicon and Intel…'
+          xcrun clang -fno-caret-diagnostics -arch arm64 -arch x86_64 -O2 -fobjc-arc -fblocks -mmacosx-version-min=13.0 Edge.m -framework CoreAudio -framework Cocoa -framework QuartzCore -framework ApplicationServices -framework ServiceManagement -o "$app/Contents/MacOS/Edge"
+          xcrun lipo -verify_arch arm64 x86_64 "$app/Contents/MacOS/Edge"
+          cp Edge.icns MenuTemplate.png "$app/Contents/Resources/"
+          cp Info.plist "$app/Contents/"
+          codesign --force --sign - "$app"
+          codesign --verify --strict --all-architectures "$app"
+          ln -s /Applications "$work/volume/Applications"
+          hdiutil create -format UDZO -fs HFS+ -volname 'Edge Free' -srcfolder "$work/volume" "$work/build.dmg"
+          hdiutil verify "$work/build.dmg"
+          cd "$out"
+          mv "$work/build.dmg" "$img"
+          shasum -a 256 Edge-Free-3.1.4.dmg > SHA256SUMS.txt
+          shasum -a 256 -c SHA256SUMS.txt
+          
+
       - uses: actions/upload-artifact@v4
         with:
           name: Edge-Free-3.1.4
           if-no-files-found: error
           path: |
-            Free/Edge-Free-3.1.4.dmg
-            Free/SHA256SUMS.txt
+            Edge-Free-3.1.4.dmg
+            SHA256SUMS.txt
